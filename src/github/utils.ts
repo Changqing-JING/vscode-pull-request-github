@@ -1617,7 +1617,11 @@ export async function setEnterpriseUri(host: string) {
 }
 
 export function getEnterpriseUri(): vscode.Uri | undefined {
-	const config: string = vscode.workspace.getConfiguration(GITHUB_ENTERPRISE).get<string>(URI, '');
+	// Try to get from "githubPullRequests.github-enterprise.uri" first
+	const prConfig: string = vscode.workspace.getConfiguration(PR_SETTINGS_NAMESPACE).get<string>(`${GITHUB_ENTERPRISE}.${URI}`, '');
+	// Fallback to "github-enterprise.uri"
+	const config: string = prConfig || vscode.workspace.getConfiguration(GITHUB_ENTERPRISE).get<string>(URI, '');
+
 	if (config) {
 		let uri = vscode.Uri.parse(config, true);
 		if (uri.scheme === 'http') {

@@ -523,6 +523,11 @@
 					],
 					"default": "add"
 				},
+				"githubPullRequests.github-enterprise.uri": {
+					"type": "string",
+					"default": "",
+					"markdownDescription": "The URI of the GitHub Enterprise server. This setting takes precedence over `github-enterprise.uri`."
+				},
 				"githubPullRequests.createDefaultBaseBranch": {
 					"type": "string",
 					"enum": [
